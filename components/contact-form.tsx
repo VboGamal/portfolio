@@ -10,11 +10,11 @@ export function ContactForm() {
   // and adding an input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE"
   
   return (
-    <div className="border border-foreground/15 bg-card p-8">
+    <div className="glass hud-clip p-8">
       {isSubmitted ? (
         <div className="flex flex-col items-center justify-center py-12 text-center">
           <CheckCircle2 className="mb-4 size-16 text-primary" />
-          <h3 className="text-2xl font-black tracking-tight">Message Received.</h3>
+          <h3 className="text-2xl font-bold tracking-tight">Message Received.</h3>
           <p className="mt-2 text-sm text-foreground/60">I'll get back to you as soon as possible.</p>
           <button 
             onClick={() => setIsSubmitted(false)}
@@ -49,7 +49,7 @@ export function ContactForm() {
                 id="name"
                 name="name"
                 placeholder="John Doe" 
-                className="w-full rounded-none border border-foreground/15 bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                className="w-full rounded-none border border-foreground/15 bg-background/50 px-4 py-3 text-sm outline-none transition-shadow focus:border-primary focus:shadow-[0_0_0_1px_hsl(var(--primary)),0_0_20px_-4px_hsl(var(--primary))]"
               />
             </div>
             <div className="space-y-2">
@@ -60,7 +60,7 @@ export function ContactForm() {
                 id="email"
                 name="email"
                 placeholder="john@example.com" 
-                className="w-full rounded-none border border-foreground/15 bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                className="w-full rounded-none border border-foreground/15 bg-background/50 px-4 py-3 text-sm outline-none transition-shadow focus:border-primary focus:shadow-[0_0_0_1px_hsl(var(--primary)),0_0_20px_-4px_hsl(var(--primary))]"
               />
             </div>
           </div>
@@ -70,7 +70,7 @@ export function ContactForm() {
             <select 
               id="budget" 
               name="budget"
-              className="w-full appearance-none rounded-none border border-foreground/15 bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+              className="w-full appearance-none rounded-none border border-foreground/15 bg-background/50 px-4 py-3 text-sm outline-none transition-shadow focus:border-primary focus:shadow-[0_0_0_1px_hsl(var(--primary)),0_0_20px_-4px_hsl(var(--primary))]"
             >
               <option value="Not sure yet">Not sure yet</option>
               <option value="Starter Growth (3,500 - 4,500)">Starter Growth (3,500 - 4,500)</option>
@@ -87,13 +87,13 @@ export function ContactForm() {
               name="message"
               rows={4}
               placeholder="Tell me about your brand and what you want to achieve..." 
-              className="w-full resize-none rounded-none border border-foreground/15 bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+              className="w-full resize-none rounded-none border border-foreground/15 bg-background/50 px-4 py-3 text-sm outline-none transition-shadow focus:border-primary focus:shadow-[0_0_0_1px_hsl(var(--primary)),0_0_20px_-4px_hsl(var(--primary))]"
             />
           </div>
 
           <button 
             type="submit" 
-            className="group mt-2 inline-flex w-full items-center justify-center gap-3 bg-primary px-6 py-4 text-xs font-black uppercase tracking-[0.18em] text-primary-foreground transition hover:bg-foreground hover:text-background"
+            className="btn-neon group mt-2 w-full justify-center"
           >
             Send Message 
             <Send className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />

@@ -1,5 +1,6 @@
 "use client"
 
+import { motion } from "framer-motion"
 import { BeforeAfterSlider } from "./before-after-slider"
 import { Sparkles, Video, Layers } from "lucide-react"
 
@@ -48,19 +49,24 @@ export function ShowcaseStack() {
       {showcases.map((item) => {
         const Icon = item.icon
         return (
-          <article
+          <motion.article
             key={item.number}
-            className="grid gap-8 border border-foreground/15 bg-card/60 p-6 sm:p-8 lg:grid-cols-[1.1fr_1.9fr] lg:items-center lg:gap-12"
+            initial={{ opacity: 0, y: 60, rotateX: 18, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            style={{ transformPerspective: 1200 }}
+            className="glass relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.1fr_1.9fr] lg:items-center lg:gap-12"
           >
             {/* Info Column */}
             <div className="flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-3 text-xs font-black uppercase tracking-[0.2em] text-primary">
+                <div className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
                   <Icon className="size-4" />
                   <span>{item.number} / {item.tag}</span>
                 </div>
 
-                <h3 className="mt-4 text-2xl font-black leading-tight tracking-[-0.04em] sm:text-3xl">
+                <h3 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.04em] sm:text-3xl">
                   {item.title}
                 </h3>
 
@@ -74,7 +80,7 @@ export function ShowcaseStack() {
                 {item.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="border border-foreground/15 bg-background/50 px-2.5 py-1 text-[11px] font-bold text-foreground/70"
+                    className="border border-primary/25 bg-primary/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-foreground/75"
                   >
                     {tool}
                   </span>
@@ -83,14 +89,14 @@ export function ShowcaseStack() {
             </div>
 
             {/* Slider Column */}
-            <div className="relative overflow-hidden shadow-2xl">
+            <div className="relative overflow-hidden shadow-[0_0_60px_-20px_hsl(var(--primary)/.6)]">
               <BeforeAfterSlider
                 beforeImage={item.before}
                 afterImage={item.after}
                 alt={item.alt}
               />
             </div>
-          </article>
+          </motion.article>
         )
       })}
     </div>

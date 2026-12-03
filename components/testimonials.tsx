@@ -24,14 +24,14 @@ export function Testimonials() {
   return (
     <div className="grid gap-6 md:grid-cols-3">
       {testimonials.map((testimonial, i) => (
-        <div key={i} className="group relative border border-foreground/15 bg-card p-8 transition-colors hover:border-primary">
-          <Quote className="mb-6 size-8 text-foreground/10 transition-colors group-hover:text-primary/20" />
+        <div key={i} className="group glass relative p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_0_40px_-10px_hsl(var(--primary)/.6)]">
+          <Quote className="mb-6 size-8 text-primary/30 transition-colors group-hover:text-primary" />
           <p className="mb-8 min-h-[120px] text-lg font-medium leading-relaxed text-foreground/80" dir="rtl">
             "{testimonial.quote}"
           </p>
           <div className="border-t border-foreground/10 pt-6 text-left">
-            <h4 className="font-black tracking-tight">{testimonial.name}</h4>
-            <p className="text-xs font-bold uppercase tracking-wider text-foreground/50">{testimonial.role}</p>
+            <h4 className="font-bold tracking-tight">{testimonial.name}</h4>
+            <p className="font-mono text-[10px] uppercase tracking-[.18em] text-accent">{testimonial.role}</p>
           </div>
         </div>
       ))}

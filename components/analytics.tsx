@@ -2,14 +2,9 @@
 
 import Script from "next/script"
 
-// ضع الـ Measurement ID الخاص بك من Google Analytics هنا (يبدأ بـ G-)
-export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || "G-KW4Q997HCH"
+export const GA_MEASUREMENT_ID = "G-KW4Q997HCH"
 
 export function GoogleAnalytics() {
-  if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === "G-XXXXXXXXXX") {
-    return null
-  }
-
   return (
     <>
       <Script
@@ -26,6 +21,8 @@ export function GoogleAnalytics() {
             gtag('js', new Date());
             gtag('config', '${GA_MEASUREMENT_ID}', {
               page_path: window.location.pathname,
+              debug_mode: true,
+              send_page_view: true
             });
           `,
         }}

@@ -23,14 +23,14 @@ export function ROICalculator() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-none border border-foreground/15 bg-card p-8">
+    <div className="glass relative overflow-hidden p-8">
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center border border-foreground/15 bg-primary/10">
+          <div className="flex size-10 items-center justify-center border border-primary/40 bg-primary/10 text-primary shadow-[0_0_16px_-4px_hsl(var(--primary))]">
             <Calculator className="size-5 text-primary" />
           </div>
           <div>
-            <h3 className="font-black text-xl tracking-tight">ROI Calculator</h3>
+            <h3 className="font-bold text-xl tracking-tight">ROI Calculator</h3>
             <p className="text-xs font-bold uppercase tracking-wider text-foreground/50">Estimate your returns</p>
           </div>
         </div>
@@ -53,7 +53,7 @@ export function ROICalculator() {
       <div className="mb-8">
         <div className="mb-4 flex justify-between">
           <label className="text-sm font-bold text-foreground/70">Monthly Ad Spend</label>
-          <span className="font-black text-primary">{formatCurrency(adSpend)}</span>
+          <span className="font-bold text-primary">{formatCurrency(adSpend)}</span>
         </div>
         <input 
           type="range" 
@@ -73,11 +73,11 @@ export function ROICalculator() {
       <div className="border-t border-foreground/15 pt-6">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-foreground/50">Estimated Monthly Return</p>
         <div className="flex flex-wrap items-baseline gap-2">
-          <span className="text-4xl sm:text-5xl font-black tracking-tighter text-foreground">
+          <span className="text-4xl sm:text-5xl font-bold tracking-tighter text-gradient">
             {formatCurrency(minReturn)}
           </span>
-          <span className="text-xl font-black text-foreground/40">—</span>
-          <span className="text-4xl sm:text-5xl font-black tracking-tighter text-foreground">
+          <span className="text-xl font-bold text-foreground/40">—</span>
+          <span className="text-4xl sm:text-5xl font-bold tracking-tighter text-gradient">
             {formatCurrency(maxReturn)}
           </span>
         </div>

@@ -156,7 +156,9 @@ export function TiltCard({ children, max = 10, className, glare = true, ...rest 
 }
 
 /* ------------------------------------------------------------------ */
-/*  3D letter-flip reveal for headings                                 */
+/*  Word-mask reveal for headings                                      */
+/*  Each word slides up out of its own mask. Transform only (GPU),     */
+/*  one IntersectionObserver per heading, words wrap naturally.        */
 /* ------------------------------------------------------------------ */
 export function FlipText({
   text,
@@ -169,31 +171,26 @@ export function FlipText({
   delay?: number
   as?: "span" | "div"
 }) {
-  const Tag = as === "div" ? motion.div : motion.span
+  const ref = useRef<HTMLElement | null>(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (!("IntersectionObserver" in window)) { setShown(true); return }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect() } }, { rootMargin: "0px 0px -8% 0px" })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const words = text.split(" ")
+  const Tag = as as "span"
   return (
-    <Tag
-      className={cn("inline-block [perspective:800px]", className)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ staggerChildren: 0.035, delayChildren: delay }}
-      aria-label={text}
-    >
-      {text.split(" ").map((word, wi) => (
-        <span key={wi} aria-hidden="true" className="inline-block whitespace-nowrap">
-          {Array.from(word).map((ch, ci) => (
-            <motion.span
-              key={ci}
-              className="inline-block origin-bottom [transform-style:preserve-3d]"
-              variants={{
-                hidden: { opacity: 0, rotateX: -95, y: "0.4em", filter: "blur(6px)" },
-                show: { opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)", transition: { type: "spring", damping: 14, stiffness: 140 } },
-              }}
-            >
-              {ch}
-            </motion.span>
-          ))}
-          {wi < text.split(" ").length - 1 && <span className="inline-block">&nbsp;</span>}
+    <Tag ref={ref as any} className={cn("word-reveal", as === "div" ? "block" : "inline", shown && "is-in")} aria-label={text}>
+      {words.map((w, i) => (
+        <span key={i} aria-hidden="true">
+          <span className="wr-mask">
+            <span className={cn("wr-word", className)} style={{ transitionDelay: `${Math.round(delay * 1000 + i * 70)}ms` }}>{w}</span>
+          </span>
+          {i < words.length - 1 ? " " : null}
         </span>
       ))}
     </Tag>
@@ -201,21 +198,20 @@ export function FlipText({
 }
 
 /* ------------------------------------------------------------------ */
-/*  Section wrapper that tilts in from depth as it enters              */
+/*  Section wrapper: one cheap fade-up when it enters (no scroll math) */
 /* ------------------------------------------------------------------ */
 export function DepthSection({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.35"] })
-  const rotateX = useTransform(scrollYProgress, [0, 1], [14, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1])
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [0, 1])
-  const y = useTransform(scrollYProgress, [0, 1], [80, 0])
   return (
-    <section ref={ref} id={id} className="relative [perspective:1400px]">
-      <motion.div style={{ rotateX, scale, opacity, y, transformOrigin: "50% 0%" }} className={className}>
-        {children}
-      </motion.div>
-    </section>
+    <motion.section
+      id={id}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+      className={cn("relative", className)}
+    >
+      {children}
+    </motion.section>
   )
 }
 

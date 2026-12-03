@@ -30,6 +30,7 @@ import { Testimonials } from "@/components/testimonials"
 import { ShowcaseStack } from "@/components/showcase-stack"
 import { ContactForm } from "@/components/contact-form"
 import { DepthSection, FlipText, Magnetic, Marquee, TiltCard } from "@/components/fx"
+import { Constellation } from "@/components/three/constellation"
 
 const navItems = [
   ["About", "about"],
@@ -114,9 +115,10 @@ export default function Portfolio() {
       </header>
 
       {/* ============================== HERO ============================== */}
-      <section id="top" className="relative flex min-h-[100svh] items-center px-5 pb-20 pt-32 lg:px-10">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
-          <div>
+      <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden px-5 pb-20 pt-[48svh] lg:items-center lg:px-10 lg:pt-32">
+        <Constellation />
+        <div className="pointer-events-none relative mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+          <div className="pointer-events-auto">
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="mb-7 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">
               <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-primary" /></span>
               Digital marketing <span className="text-foreground/30">//</span> 01
@@ -139,7 +141,7 @@ export default function Portfolio() {
             </motion.div>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }} className="mt-14 grid max-w-lg grid-cols-3 gap-px overflow-hidden border border-foreground/10 bg-foreground/10 font-mono">
               {[["360°", "Solutions"], ["3D", "Storytelling"], ["ROI", "Focused"]].map(([v, l]) => (
-                <div key={l} className="bg-background/60 px-4 py-3 backdrop-blur">
+                <div key={l} className="bg-background/85 px-4 py-3">
                   <p className="text-xl font-bold text-gradient">{v}</p>
                   <p className="text-[10px] uppercase tracking-[.18em] text-foreground/45">{l}</p>
                 </div>
@@ -147,29 +149,17 @@ export default function Portfolio() {
             </motion.div>
           </div>
 
-          {/* right column: the blob lives here (rendered by the fixed 3D layer) */}
-          <div className="relative hidden h-[560px] lg:block" aria-hidden="true">
-            <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.4 }} className="absolute right-0 top-6 font-mono text-[10px] uppercase tracking-[.25em] text-foreground/50">
-              <span className="text-primary">●</span> AG / 2026 <span className="mx-2 text-foreground/25">|</span> render: live
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7 }} className="glass hud-clip absolute bottom-10 left-0 max-w-[230px] p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[.22em] text-primary">// manifesto</p>
-              <p className="mt-2 text-2xl font-bold leading-none tracking-[-.04em]">Precision<br /><span className="text-gradient">meets</span><br />storytelling.</p>
-            </motion.div>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9 }} className="absolute bottom-16 right-0 text-right font-mono text-[10px] uppercase tracking-[.22em] text-foreground/45 animate-flicker">
-              Optix Media<br /><span className="text-accent">move your cursor ↗</span>
-            </motion.div>
-          </div>
+          <div className="hidden lg:block" aria-hidden="true" />
         </div>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[.3em] text-foreground/40">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[.3em] text-foreground/40">
           scroll
           <span className="relative h-10 w-px overflow-hidden bg-foreground/15"><motion.span animate={{ y: ["-100%", "100%"] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} className="absolute inset-x-0 h-1/2 bg-primary shadow-[0_0_8px_hsl(var(--primary))]" /></span>
         </motion.div>
       </section>
 
       {/* ============================== MARQUEE + QUOTE ============================== */}
-      <section className="relative -rotate-1 border-y border-primary/30 bg-background/70 py-5 backdrop-blur-md">
+      <section className="relative -rotate-1 border-y border-primary/30 bg-background/90 py-5">
         <Marquee items={marqueeA} className="font-mono text-sm uppercase tracking-[.2em] text-foreground/80 sm:text-base" />
         <Marquee items={marqueeB} reverse className="mt-3 text-2xl font-bold tracking-[-.03em] text-foreground/25 sm:text-4xl" />
       </section>
@@ -407,7 +397,7 @@ export default function Portfolio() {
         </div>
       )}
 
-      <footer className="relative border-t border-foreground/10 bg-background/70 px-5 py-8 font-mono text-[11px] uppercase tracking-[.18em] text-foreground/45 backdrop-blur lg:px-10">
+      <footer className="relative border-t border-foreground/10 bg-background/90 px-5 py-8 font-mono text-[11px] uppercase tracking-[.18em] text-foreground/45 lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <span>Ahmad G. Eldin / Optix Media</span>
           <span>Thank you for your attention.</span>
